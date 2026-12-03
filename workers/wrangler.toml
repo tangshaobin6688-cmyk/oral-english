@@ -7,8 +7,8 @@ workers_dev = true
 LLM_PROVIDER = "deepseek"
 LLM_BASE_URL = "https://api.deepseek.com/v1"
 LLM_MODEL = "deepseek-chat"
-ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,https://oral-english.pages.dev"
-PAGES_PROJECT_DOMAIN = "oral-english.pages.dev"
+ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,https://oral-english-17b.pages.dev"
+PAGES_PROJECT_DOMAIN = "oral-english-17b.pages.dev"
 
 [[d1_databases]]
 binding = "DB"
