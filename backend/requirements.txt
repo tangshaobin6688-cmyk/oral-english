@@ -1,0 +1,9 @@
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+SQLAlchemy>=2.0.29
+pydantic>=2.6.0
+python-dotenv>=1.0.1
+httpx>=0.27.0
+# Turso / libSQL 方言，仅在非 Windows 环境安装（该包暂不支持 Windows）。
+# 本地 Windows 开发继续用原生 SQLite，无需此依赖。
+sqlalchemy-libsql>=0.2.0; sys_platform != "win32"

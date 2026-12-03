@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+.env
+frontend/node_modules/
+frontend/dist/
+.vscode/
+
+# 个人文件与临时文件，不进入版本库
+/*.docx
+/账户.txt
+/auth
+/auth-wal
+/auth-shm

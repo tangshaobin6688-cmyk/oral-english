@@ -1,0 +1,506 @@
+[
+  {
+    "category": "food",
+    "en": "Could I get the bill, please?",
+    "cn": "麻烦结账。",
+    "phonetic": "/kʊd aɪ ɡet ðə bɪl pliːz/",
+    "tip": "结账比 Check, please. 更完整礼貌。",
+    "source": "daily"
+  },
+  {
+    "category": "food",
+    "en": "I'll have the same as that.",
+    "cn": "我要和那个一样的。",
+    "phonetic": "/aɪl hæv ðə seɪm æz ðæt/",
+    "tip": "指着邻桌的菜点单时非常常用。",
+    "source": "daily"
+  },
+  {
+    "category": "food",
+    "en": "Could we get a table for two?",
+    "cn": "两位有位置吗？",
+    "phonetic": "/kʊd wiː ɡet ə ˈteɪbl fə tuː/",
+    "tip": "进门先说人数，比 Do you have... 更自然。",
+    "source": "daily"
+  },
+  {
+    "category": "transport",
+    "en": "Where's the nearest subway station?",
+    "cn": "最近的地铁站在哪？",
+    "phonetic": "/weəz ðə ˈnɪərɪst ˈsʌbweɪ ˈsteɪʃn/",
+    "tip": "Where's 是 Where is 的口语缩写。",
+    "source": "daily"
+  },
+  {
+    "category": "transport",
+    "en": "Could you take me to this address?",
+    "cn": "能送我去这个地址吗？",
+    "phonetic": "/kʊd juː teɪk miː tə ðɪs əˈdres/",
+    "tip": "打车给司机看地址时的标准说法。",
+    "source": "daily"
+  },
+  {
+    "category": "transport",
+    "en": "Does this bus go downtown?",
+    "cn": "这趟车到市中心吗？",
+    "phonetic": "/dʌz ðɪs bʌs ɡəʊ ˈdaʊntaʊn/",
+    "tip": "上车前确认路线，go downtown 很地道。",
+    "source": "daily"
+  },
+  {
+    "category": "shopping",
+    "en": "Do you have this in a larger size?",
+    "cn": "这个有大一号的吗？",
+    "phonetic": "/duː juː hæv ðɪs ɪn ə ˈlɑːdʒə saɪz/",
+    "tip": "in a larger size 是问尺码的固定搭配。",
+    "source": "daily"
+  },
+  {
+    "category": "shopping",
+    "en": "Can I try this on?",
+    "cn": "我可以试穿吗？",
+    "phonetic": "/kən aɪ traɪ ðɪs ɒn/",
+    "tip": "try on 是试穿，代词要说 try it on。",
+    "source": "daily"
+  },
+  {
+    "category": "shopping",
+    "en": "Is this on sale?",
+    "cn": "这个打折吗？",
+    "phonetic": "/ɪz ðɪs ɒn seɪl/",
+    "tip": "on sale 指促销打折，不是“在售”。",
+    "source": "daily"
+  },
+  {
+    "category": "hotel",
+    "en": "I'd like to check in, please.",
+    "cn": "我想办理入住。",
+    "phonetic": "/aɪd laɪk tə tʃek ɪn pliːz/",
+    "tip": "check in 是酒店入住固定说法。",
+    "source": "daily"
+  },
+  {
+    "category": "hotel",
+    "en": "Could I get a late checkout?",
+    "cn": "可以晚点退房吗？",
+    "phonetic": "/kʊd aɪ ɡet ə leɪt ˈtʃekaʊt/",
+    "tip": "late checkout 是延迟退房的标准表达。",
+    "source": "daily"
+  },
+  {
+    "category": "hotel",
+    "en": "Is breakfast included?",
+    "cn": "包含早餐吗？",
+    "phonetic": "/ɪz ˈbrekfəst ɪnˈkluːdɪd/",
+    "tip": "included 放句尾最自然。",
+    "source": "daily"
+  },
+  {
+    "category": "greeting",
+    "en": "How's it going?",
+    "cn": "最近怎么样？",
+    "phonetic": "/haʊz ɪt ˈɡəʊɪŋ/",
+    "tip": "比 How are you 更随口自然。",
+    "source": "daily"
+  },
+  {
+    "category": "greeting",
+    "en": "Long time no see!",
+    "cn": "好久不见！",
+    "phonetic": "/lɒŋ taɪm nəʊ siː/",
+    "tip": "虽是直译，但已是英语常用口语。",
+    "source": "daily"
+  },
+  {
+    "category": "greeting",
+    "en": "It was great catching up with you.",
+    "cn": "很高兴和你聊了聊。",
+    "phonetic": "/ɪt wɒz ɡreɪt ˈkætʃɪŋ ʌp wɪð juː/",
+    "tip": "catch up 指叙旧聊天。",
+    "source": "daily"
+  },
+  {
+    "category": "food",
+    "en": "Could we get a window seat, please?",
+    "cn": "能给我们靠窗的位置吗？",
+    "phonetic": "/kʊd wiː ɡet ə ˈwɪndəʊ siːt pliːz/",
+    "tip": "Could we get...? 是礼貌提出请求的万能句式。",
+    "source": "category"
+  },
+  {
+    "category": "food",
+    "en": "What do you recommend?",
+    "cn": "你有什么推荐？",
+    "phonetic": "/wɒt duː juː ˌrekəˈmend/",
+    "tip": "点菜时最自然地征求服务员意见。",
+    "source": "category"
+  },
+  {
+    "category": "food",
+    "en": "I'm allergic to peanuts.",
+    "cn": "我对花生过敏。",
+    "phonetic": "/aɪm əˈlɜːdʒɪk tə ˈpiːnʌts/",
+    "tip": "be allergic to 是表达过敏的固定搭配。",
+    "source": "category"
+  },
+  {
+    "category": "food",
+    "en": "Could I get this without onions?",
+    "cn": "这份不要洋葱。",
+    "phonetic": "/kʊd aɪ ɡet ðɪs wɪˈðaʊt ˈʌnjənz/",
+    "tip": "without... 是点餐忌口最简洁的说法。",
+    "source": "category"
+  },
+  {
+    "category": "food",
+    "en": "Could we split the bill?",
+    "cn": "我们能分开付吗？",
+    "phonetic": "/kʊd wiː splɪt ðə bɪl/",
+    "tip": "split the bill 指 AA 制分开结账。",
+    "source": "category"
+  },
+  {
+    "category": "food",
+    "en": "This isn't what I ordered.",
+    "cn": "这不是我点的。",
+    "phonetic": "/ðɪs ˈɪznt wɒt aɪ ˈɔːdəd/",
+    "tip": "上错菜时直接说明，语气平和即可。",
+    "source": "category"
+  },
+  {
+    "category": "transport",
+    "en": "How do I get to the airport?",
+    "cn": "去机场怎么走？",
+    "phonetic": "/haʊ duː aɪ ɡet tə ði ˈeəpɔːt/",
+    "tip": "How do I get to...? 是问路的核心句型。",
+    "source": "category"
+  },
+  {
+    "category": "transport",
+    "en": "How much is the fare?",
+    "cn": "车费多少钱？",
+    "phonetic": "/haʊ mʌtʃ ɪz ðə feə/",
+    "tip": "fare 专指车费、船费或机票钱。",
+    "source": "category"
+  },
+  {
+    "category": "transport",
+    "en": "Could you drop me off here?",
+    "cn": "能在这里让我下车吗？",
+    "phonetic": "/kʊd juː drɒp miː ɒf hɪə/",
+    "tip": "drop somebody off 指顺路让人下车。",
+    "source": "category"
+  },
+  {
+    "category": "transport",
+    "en": "I'd like a one-way ticket to London.",
+    "cn": "我要一张去伦敦的单程票。",
+    "phonetic": "/aɪd laɪk ə ˈwʌnweɪ ˈtɪkɪt tə ˈlʌndən/",
+    "tip": "one-way 是单程，round-trip 是往返。",
+    "source": "category"
+  },
+  {
+    "category": "transport",
+    "en": "Which platform does the train leave from?",
+    "cn": "火车从哪个站台发车？",
+    "phonetic": "/wɪtʃ ˈplætfɔːm dʌz ðə treɪn liːv frəm/",
+    "tip": "问站台用 Which platform，leave from 放句尾。",
+    "source": "category"
+  },
+  {
+    "category": "transport",
+    "en": "Is it within walking distance?",
+    "cn": "走路能到吗？",
+    "phonetic": "/ɪz ɪt wɪˈðɪn ˈwɔːkɪŋ ˈdɪstəns/",
+    "tip": "within walking distance 表示步行可达。",
+    "source": "category"
+  },
+  {
+    "category": "shopping",
+    "en": "I'm just looking, thanks.",
+    "cn": "我随便看看，谢谢。",
+    "phonetic": "/aɪm dʒʌst ˈlʊkɪŋ θæŋks/",
+    "tip": "店员询问时用这句礼貌拒绝，很地道。",
+    "source": "category"
+  },
+  {
+    "category": "shopping",
+    "en": "Do you have this in another color?",
+    "cn": "这个有别的颜色吗？",
+    "phonetic": "/duː juː hæv ðɪs ɪn əˈnʌðə ˈkʌlə/",
+    "tip": "in another color 是换颜色的固定说法。",
+    "source": "category"
+  },
+  {
+    "category": "shopping",
+    "en": "How much is this?",
+    "cn": "这个多少钱？",
+    "phonetic": "/haʊ mʌtʃ ɪz ðɪs/",
+    "tip": "问单价用 How much is this，简单直接。",
+    "source": "category"
+  },
+  {
+    "category": "shopping",
+    "en": "Can I get a refund?",
+    "cn": "可以退款吗？",
+    "phonetic": "/kən aɪ ɡet ə ˈriːfʌnd/",
+    "tip": "refund 是退款，return 是退货，别混用。",
+    "source": "category"
+  },
+  {
+    "category": "shopping",
+    "en": "Could I have a receipt?",
+    "cn": "能给我一张收据吗？",
+    "phonetic": "/kʊd aɪ hæv ə rɪˈsiːt/",
+    "tip": "receipt 的 p 不发音，读 /rɪˈsiːt/。",
+    "source": "category"
+  },
+  {
+    "category": "shopping",
+    "en": "I'll take it.",
+    "cn": "我买了。",
+    "phonetic": "/aɪl teɪk ɪt/",
+    "tip": "决定购买时最简洁自然的说法。",
+    "source": "category"
+  },
+  {
+    "category": "hotel",
+    "en": "I have a reservation under the name Li.",
+    "cn": "我用李的名字订了房。",
+    "phonetic": "/aɪ hæv ə ˌrezəˈveɪʃn ˈʌndə ðə neɪm liː/",
+    "tip": "under the name... 是报预订名的固定搭配。",
+    "source": "category"
+  },
+  {
+    "category": "hotel",
+    "en": "Could you keep my luggage for a while?",
+    "cn": "能帮我寄存一会儿行李吗？",
+    "phonetic": "/kʊd juː kiːp maɪ ˈlʌɡɪdʒ fə ə waɪl/",
+    "tip": "keep my luggage 就是请人代为寄存行李。",
+    "source": "category"
+  },
+  {
+    "category": "hotel",
+    "en": "The air conditioning isn't working.",
+    "cn": "空调坏了。",
+    "phonetic": "/ði ˈeə kənˈdɪʃənɪŋ ˈɪznt ˈwɜːkɪŋ/",
+    "tip": "isn't working 是报修最常用的表达。",
+    "source": "category"
+  },
+  {
+    "category": "hotel",
+    "en": "Could I have a wake-up call at seven?",
+    "cn": "七点能叫我起床吗？",
+    "phonetic": "/kʊd aɪ hæv ə ˈweɪkʌp kɔːl ət ˈsevn/",
+    "tip": "wake-up call 是酒店叫醒服务的固定说法。",
+    "source": "category"
+  },
+  {
+    "category": "hotel",
+    "en": "Is there Wi-Fi in the room?",
+    "cn": "房间有 Wi-Fi 吗？",
+    "phonetic": "/ɪz ðeə ˈwaɪfaɪ ɪn ðə ruːm/",
+    "tip": "Is there...? 用来询问是否存在某物。",
+    "source": "category"
+  },
+  {
+    "category": "hotel",
+    "en": "Could I get an extra towel?",
+    "cn": "能多给一条毛巾吗？",
+    "phonetic": "/kʊd aɪ ɡet ən ˈekstrə ˈtaʊəl/",
+    "tip": "extra 表示额外多要一份，简洁自然。",
+    "source": "category"
+  },
+  {
+    "category": "phone",
+    "en": "Could I speak to Mr. Brown, please?",
+    "cn": "请找布朗先生。",
+    "phonetic": "/kʊd aɪ spiːk tə ˈmɪstə braʊn pliːz/",
+    "tip": "电话找人用 speak to，比 find 更得体。",
+    "source": "category"
+  },
+  {
+    "category": "phone",
+    "en": "Could I make an appointment for Friday?",
+    "cn": "我能预约周五吗？",
+    "phonetic": "/kʊd aɪ meɪk ən əˈpɔɪntmənt fə ˈfraɪdeɪ/",
+    "tip": "make an appointment 是预约的固定搭配。",
+    "source": "category"
+  },
+  {
+    "category": "phone",
+    "en": "I'm calling to reschedule my appointment.",
+    "cn": "我打电话想改预约时间。",
+    "phonetic": "/aɪm ˈkɔːlɪŋ tə ˌriːˈʃedjuːl maɪ əˈpɔɪntmənt/",
+    "tip": "reschedule 是改期，商务电话高频词。",
+    "source": "category"
+  },
+  {
+    "category": "phone",
+    "en": "Sorry, I think I have the wrong number.",
+    "cn": "抱歉，我打错了。",
+    "phonetic": "/ˈsɒri aɪ θɪŋk aɪ hæv ðə rɒŋ ˈnʌmbə/",
+    "tip": "wrong number 是打错电话的标准说法。",
+    "source": "category"
+  },
+  {
+    "category": "phone",
+    "en": "Could you put me through to the manager?",
+    "cn": "能帮我转接经理吗？",
+    "phonetic": "/kʊd juː pʊt miː θruː tə ðə ˈmænɪdʒə/",
+    "tip": "put somebody through 指电话转接。",
+    "source": "category"
+  },
+  {
+    "category": "phone",
+    "en": "Can I leave a message?",
+    "cn": "我可以留言吗？",
+    "phonetic": "/kən aɪ liːv ə ˈmesɪdʒ/",
+    "tip": "leave a message 是电话留言的固定表达。",
+    "source": "category"
+  },
+  {
+    "category": "greeting",
+    "en": "Nice to meet you. I've heard a lot about you.",
+    "cn": "很高兴认识你，久仰。",
+    "phonetic": "/naɪs tə miːt juː aɪv hɜːd ə lɒt əˈbaʊt juː/",
+    "tip": "初次见面加一句 heard a lot about you 更亲切。",
+    "source": "category"
+  },
+  {
+    "category": "greeting",
+    "en": "How have you been?",
+    "cn": "你最近怎么样？",
+    "phonetic": "/haʊ hæv juː biːn/",
+    "tip": "对熟人用现在完成时，比 How are you 更有温度。",
+    "source": "category"
+  },
+  {
+    "category": "greeting",
+    "en": "What do you do for a living?",
+    "cn": "你是做什么工作的？",
+    "phonetic": "/wɒt duː juː duː fə ə ˈlɪvɪŋ/",
+    "tip": "问职业的礼貌说法，比 What's your job 自然。",
+    "source": "category"
+  },
+  {
+    "category": "greeting",
+    "en": "Say hi to your family for me.",
+    "cn": "代我向你家人问好。",
+    "phonetic": "/seɪ haɪ tə jɔː ˈfæməli fə miː/",
+    "tip": "告别时托人问候家人的地道表达。",
+    "source": "category"
+  },
+  {
+    "category": "greeting",
+    "en": "Let's grab a coffee sometime.",
+    "cn": "改天一起喝杯咖啡。",
+    "phonetic": "/lets ɡræb ə ˈkɒfi ˈsʌmtaɪm/",
+    "tip": "grab a coffee 是很随意的邀约说法。",
+    "source": "category"
+  },
+  {
+    "category": "greeting",
+    "en": "I'd better get going.",
+    "cn": "我得走了。",
+    "phonetic": "/aɪd ˈbetə ɡet ˈɡəʊɪŋ/",
+    "tip": "get going 是起身告辞的自然说法。",
+    "source": "category"
+  },
+  {
+    "category": "work",
+    "en": "Could we go over this in the meeting?",
+    "cn": "我们能在会上过一下这个吗？",
+    "phonetic": "/kʊd wiː ɡəʊ ˈəʊvə ðɪs ɪn ðə ˈmiːtɪŋ/",
+    "tip": "go over 表示逐项过一遍，会议高频。",
+    "source": "category"
+  },
+  {
+    "category": "work",
+    "en": "I'll get back to you by tomorrow.",
+    "cn": "我明天前回复你。",
+    "phonetic": "/aɪl ɡet bæk tə juː baɪ təˈmɒrəʊ/",
+    "tip": "get back to somebody 指稍后回复某人。",
+    "source": "category"
+  },
+  {
+    "category": "work",
+    "en": "Could you cc me on that email?",
+    "cn": "邮件能抄送我吗？",
+    "phonetic": "/kʊd juː siː siː miː ɒn ðæt ˈiːmeɪl/",
+    "tip": "cc 读字母音 /siː siː/，指抄送。",
+    "source": "category"
+  },
+  {
+    "category": "work",
+    "en": "Let's touch base next week.",
+    "cn": "下周我们再碰一下。",
+    "phonetic": "/lets tʌtʃ beɪs nekst wiːk/",
+    "tip": "touch base 是职场里“简短同步”的地道说法。",
+    "source": "category"
+  },
+  {
+    "category": "work",
+    "en": "I'm afraid I can't make it.",
+    "cn": "恐怕我去不了。",
+    "phonetic": "/aɪm əˈfreɪd aɪ kɑːnt meɪk ɪt/",
+    "tip": "I'm afraid... 让拒绝听起来更委婉。",
+    "source": "category"
+  },
+  {
+    "category": "work",
+    "en": "Could you walk me through the process?",
+    "cn": "能带我过一遍流程吗？",
+    "phonetic": "/kʊd juː wɔːk miː θruː ðə ˈprəʊses/",
+    "tip": "walk somebody through 指一步步讲解。",
+    "source": "category"
+  },
+  {
+    "category": "medical",
+    "en": "I'd like to see a doctor.",
+    "cn": "我想看医生。",
+    "phonetic": "/aɪd laɪk tə siː ə ˈdɒktə/",
+    "tip": "see a doctor 是看病的自然说法。",
+    "source": "category"
+  },
+  {
+    "category": "medical",
+    "en": "I've had a headache since yesterday.",
+    "cn": "我从昨天开始头疼。",
+    "phonetic": "/aɪv hæd ə ˈhedeɪk sɪns ˈjestədeɪ/",
+    "tip": "描述症状用现在完成时，since 加时间点。",
+    "source": "category"
+  },
+  {
+    "category": "medical",
+    "en": "I'm running a fever.",
+    "cn": "我在发烧。",
+    "phonetic": "/aɪm ˈrʌnɪŋ ə ˈfiːvə/",
+    "tip": "run a fever 是发烧的地道表达。",
+    "source": "category"
+  },
+  {
+    "category": "medical",
+    "en": "I'm allergic to penicillin.",
+    "cn": "我对青霉素过敏。",
+    "phonetic": "/aɪm əˈlɜːdʒɪk tə ˌpenɪˈsɪlɪn/",
+    "tip": "看病时主动说明过敏史很重要。",
+    "source": "category"
+  },
+  {
+    "category": "medical",
+    "en": "Do I need a prescription?",
+    "cn": "我需要处方吗？",
+    "phonetic": "/duː aɪ niːd ə prɪˈskrɪpʃn/",
+    "tip": "prescription 是处方，药店买药常问。",
+    "source": "category"
+  },
+  {
+    "category": "medical",
+    "en": "Where's the nearest pharmacy?",
+    "cn": "最近的药店在哪？",
+    "phonetic": "/weəz ðə ˈnɪərɪst ˈfɑːməsi/",
+    "tip": "pharmacy 是药店，美式也说 drugstore。",
+    "source": "category"
+  }
+]

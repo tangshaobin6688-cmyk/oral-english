@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="英文口语快速精通：Vue3、FastAPI、SQLite 与大模型驱动的 AI 口语学习 Web 应用作品展示。" />
+  <title>英文口语快速精通 · AI 全栈作品展示</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --ink: #172033;
+      --text: #1f2937;
+      --sub: #64748b;
+      --line: #e2e8f0;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --soft: #eff6ff;
+      --green: #0f9f6e;
+      --orange: #d97706;
+      --radius: 20px;
+      --shadow: 0 18px 50px rgba(30, 64, 175, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(37, 99, 235, 0.10), transparent 32%),
+        radial-gradient(circle at 92% 12%, rgba(79, 70, 229, 0.09), transparent 30%),
+        var(--bg);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .topbar-inner { height: 68px; display: flex; align-items: center; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+      color: #fff; background: linear-gradient(135deg, var(--primary), #4f46e5);
+      font-size: 15px; letter-spacing: -0.5px;
+    }
+    .brand small { display: block; color: var(--sub); font-size: 11px; font-weight: 500; line-height: 1.2; }
+    .nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+    .nav a { padding: 8px 12px; border-radius: 9px; color: var(--sub); font-size: 14px; white-space: nowrap; }
+    .nav a:hover { color: var(--primary); background: var(--soft); }
+    .nav .nav-cta { color: #fff; background: var(--primary); margin-left: 6px; }
+    .nav .nav-cta:hover { background: var(--primary-dark); }
+
+    .hero { padding: 76px 0 46px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 52px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border: 1px solid #dbeafe; border-radius: 999px; background: rgba(239, 246, 255, 0.8);
+      color: var(--primary); font-size: 13px; font-weight: 650;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    h1 { margin-top: 20px; color: var(--ink); font-size: clamp(36px, 5vw, 58px); line-height: 1.14; letter-spacing: -1.4px; }
+    h1 span { color: var(--primary); }
+    .hero-desc { max-width: 590px; margin-top: 20px; color: var(--sub); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0 20px; border: 1px solid transparent; border-radius: 12px; cursor: pointer;
+      font-weight: 650; font-size: 15px; transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { color: #fff; background: var(--primary); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-ghost { color: var(--ink); background: #fff; border-color: var(--line); }
+    .btn-ghost:hover { border-color: #bfdbfe; box-shadow: 0 8px 22px rgba(30, 64, 175, 0.08); }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .stack span { padding: 5px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--line); color: var(--sub); font-size: 12px; }
+
+    .browser {
+      overflow: hidden; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 22px;
+      background: #fff; box-shadow: var(--shadow); transform: rotate(0.6deg);
+    }
+    .browser-bar { display: flex; align-items: center; gap: 7px; padding: 13px 16px; border-bottom: 1px solid var(--line); background: #fbfdff; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; }
+    .dot:nth-child(1) { background: #fca5a5; }
+    .dot:nth-child(2) { background: #fcd34d; }
+    .dot:nth-child(3) { background: #86efac; }
+    .address { flex: 1; margin-left: 8px; padding: 5px 12px; border-radius: 8px; background: #f1f5f9; color: #94a3b8; font-size: 11px; }
+    .mock-app { padding: 20px; background: #f8faff; }
+    .mock-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .mock-logo { color: var(--primary); font-size: 14px; font-weight: 800; margin-right: auto; }
+    .mock-nav i { width: 44px; height: 8px; border-radius: 8px; background: #e2e8f0; }
+    .mock-nav i:first-of-type { background: #bfdbfe; }
+    .mock-input { padding: 14px; border: 1px solid #dbeafe; border-radius: 12px; background: #fff; color: #475569; font-size: 13px; }
+    .mock-input small { display: block; margin-bottom: 6px; color: #94a3b8; font-size: 10px; }
+    .mock-result { margin-top: 12px; padding: 18px; border-radius: 14px; background: #fff; box-shadow: 0 6px 20px rgba(30, 64, 175, 0.06); }
+    .mock-label { display: flex; justify-content: space-between; color: #94a3b8; font-size: 10px; }
+    .mock-label b { padding: 2px 7px; border-radius: 6px; background: #ecfdf5; color: var(--green); font-weight: 600; }
+    .mock-en { margin-top: 12px; color: var(--ink); font-size: 17px; font-weight: 700; line-height: 1.55; }
+    .mock-cn { margin-top: 6px; color: var(--sub); font-size: 12px; }
+    .mock-phonetic { margin-top: 8px; color: var(--orange); font-size: 11px; }
+    .mock-buttons { display: flex; gap: 8px; margin-top: 14px; }
+    .speak-demo {
+      min-height: 32px; padding: 0 12px; border: 0; border-radius: 16px; background: var(--soft);
+      color: var(--primary); cursor: pointer; font-size: 11px; font-weight: 650;
+    }
+    .speak-demo:hover, .speak-demo.playing { color: #fff; background: var(--primary); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 8px 0 58px; }
+    .stat { padding: 20px; border: 1px solid rgba(226, 232, 240, .9); border-radius: 16px; background: rgba(255,255,255,.8); }
+    .stat strong { display: block; color: var(--ink); font-size: 27px; line-height: 1.2; }
+    .stat span { color: var(--sub); font-size: 13px; }
+
+    section { padding: 66px 0; scroll-margin-top: 70px; }
+    .section-head { max-width: 680px; margin-bottom: 32px; }
+    .section-kicker { color: var(--primary); font-size: 13px; font-weight: 750; letter-spacing: 1px; }
+    h2 { margin-top: 8px; color: var(--ink); font-size: clamp(26px, 3vw, 36px); line-height: 1.25; letter-spacing: -.5px; }
+    .section-desc { margin-top: 12px; color: var(--sub); }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature {
+      padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .feature:hover { transform: translateY(-4px); border-color: #bfdbfe; box-shadow: 0 16px 34px rgba(30, 64, 175, .09); }
+    .feature-icon {
+      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px;
+      background: var(--soft); color: var(--primary); font-size: 14px; font-weight: 800;
+    }
+    .feature h3 { margin-top: 16px; color: var(--ink); font-size: 17px; }
+    .feature p { margin-top: 8px; color: var(--sub); font-size: 14px; }
+
+    .architecture { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .arch-flow { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; gap: 10px; align-items: stretch; }
+    .arch-node { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #fbfdff; }
+    .arch-node h3 { color: var(--ink); font-size: 17px; }
+    .arch-node p { margin: 8px 0 14px; color: var(--sub); font-size: 13px; }
+    .arch-arrow { display: grid; place-items: center; color: #93c5fd; font-size: 25px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips span { padding: 4px 8px; border-radius: 7px; background: #eaf2ff; color: #315d9e; font-size: 11px; }
+    .arch-note { margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--primary); border-radius: 0 12px 12px 0; background: #f8faff; color: var(--sub); font-size: 14px; }
+
+    .engineering-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .engineering-item { display: flex; gap: 14px; padding: 20px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+    .check { flex: 0 0 24px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #ecfdf5; color: var(--green); font-size: 13px; font-weight: 800; }
+    .engineering-item h3 { color: var(--ink); font-size: 15px; }
+    .engineering-item p { margin-top: 5px; color: var(--sub); font-size: 13px; }
+
+    .cta {
+      position: relative; overflow: hidden; padding: 46px; border-radius: 26px;
+      background: linear-gradient(130deg, #1d4ed8, #2563eb 56%, #4f46e5); color: #fff; box-shadow: var(--shadow);
+    }
+    .cta::after { content: ""; position: absolute; width: 280px; height: 280px; right: -80px; top: -120px; border-radius: 50%; background: rgba(255,255,255,.10); }
+    .cta h2 { color: #fff; max-width: 700px; }
+    .cta p { max-width: 690px; margin-top: 14px; color: #dbeafe; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; position: relative; z-index: 1; }
+    .cta .btn-white { background: #fff; color: var(--primary); }
+    .cta .btn-outline { border-color: rgba(255,255,255,.45); color: #fff; background: rgba(255,255,255,.08); }
+    .service-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .service-list span { padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.12); color: #eff6ff; font-size: 12px; }
+    .contact-panel { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 24px; }
+    .contact-person, .contact-item { min-height: 76px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; background: rgba(255,255,255,.10); color: #fff; text-align: left; }
+    .contact-person, .contact-item { display: flex; flex-direction: column; justify-content: center; }
+    .contact-person span, .contact-item span { color: #dbeafe; font-size: 12px; }
+    .contact-person strong { margin-top: 2px; font-size: 21px; }
+    .contact-item { cursor: pointer; transition: background .18s ease; }
+    .contact-item:hover { background: rgba(255,255,255,.18); }
+    .contact-item strong { display: block; margin-top: 2px; font-size: 15px; word-break: break-all; }
+    .contact-item small { margin-top: 2px; color: #dbeafe; font-size: 11px; }
+
+    footer { padding: 28px 0 40px; color: var(--sub); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 24px; }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); padding: 10px 16px; border-radius: 10px; background: #172033; color: #fff; font-size: 13px; opacity: 0; pointer-events: none; transition: .2s ease; z-index: 50; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .hero-grid { gap: 32px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .topbar-inner { height: 60px; gap: 12px; }
+      .brand small { display: none; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .nav { overflow-x: auto; scrollbar-width: none; }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav a { padding: 8px 9px; font-size: 12px; }
+      .nav .nav-cta { display: none; }
+      .hero { padding: 44px 0 28px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 38px; }
+      .hero-desc { font-size: 15px; }
+      .hero-actions .btn { flex: 1 1 150px; min-height: 46px; }
+      .browser { transform: none; }
+      .mock-app { padding: 14px; }
+      .mock-en { font-size: 15px; }
+      .stats { grid-template-columns: repeat(2, 1fr); padding-bottom: 34px; }
+      section { padding: 46px 0; }
+      .feature-grid, .engineering-grid { grid-template-columns: 1fr; }
+      .arch-flow { grid-template-columns: 1fr; }
+      .arch-arrow { transform: rotate(90deg); height: 24px; }
+      .cta { padding: 28px 22px; }
+      .cta-actions .btn { width: 100%; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .feature, .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">OE</span>
+        <span>英文口语快速精通<small>唐先生 · AI FULL-STACK CASE STUDY</small></span>
+      </a>
+      <nav class="nav" aria-label="作品页导航">
+        <a href="#features">核心功能</a>
+        <a href="#architecture">技术架构</a>
+        <a href="#engineering">工程细节</a>
+        <a href="#contact">定制方向</a>
+        <a class="nav-cta" href="/">打开 Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">可运行、可部署的 AI 全栈实战项目</span>
+            <h1 id="hero-title">让中文表达，变成<span>地道英文口语</span></h1>
+            <p class="hero-desc">面向成年学习者的口语学习 Web 应用。输入中文即可生成自然地道的英文表达，配合音标、讲解、备选说法与双速朗读，覆盖每日短句、八大生活场景和收藏管理。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/">在线体验完整 Demo <span aria-hidden="true">→</span></a>
+              <button class="btn btn-ghost" type="button" id="copy-link">复制作品页地址</button>
+            </div>
+            <div class="stack" aria-label="技术栈">
+              <span>Vue 3</span><span>Vite</span><span>Element Plus</span><span>FastAPI</span><span>SQLite</span><span>DeepSeek</span><span>Web Speech API</span>
+            </div>
+          </div>
+
+          <div class="browser" aria-label="项目界面示意">
+            <div class="browser-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="address">oral-english / 地道表达</span>
+            </div>
+            <div class="mock-app">
+              <div class="mock-nav"><span class="mock-logo">英文口语快速精通</span><i></i><i></i><i></i></div>
+              <div class="mock-input"><small>输入中文 · 日常礼貌 · 通用难度</small>我今天很累，没有办法陪你们去外面玩了</div>
+              <div class="mock-result">
+                <div class="mock-label"><span>推荐表达</span><b>AI 生成</b></div>
+                <p class="mock-en" id="demo-sentence">I'm really worn out today, so I don't think I can make it out with you guys.</p>
+                <p class="mock-cn">我今天真的很累，恐怕没法陪你们出去玩了。</p>
+                <p class="mock-phonetic">/aɪm ˈrɪəli wɔːn ˈaʊt təˈdeɪ/</p>
+                <div class="mock-buttons">
+                  <button class="speak-demo" type="button" data-rate="1">播放英文</button>
+                  <button class="speak-demo" type="button" data-rate="0.6">慢速朗读</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats reveal" aria-label="项目数据">
+        <div class="stat"><strong>4</strong><span>核心功能页面</span></div>
+        <div class="stat"><strong>8</strong><span>高频生活场景</span></div>
+        <div class="stat"><strong>63</strong><span>预置实用语料</span></div>
+        <div class="stat"><strong>768px</strong><span>响应式适配断点</span></div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">PRODUCT FEATURES</span>
+          <h2>从输入到开口，形成完整学习闭环</h2>
+          <p class="section-desc">不是静态页面，而是接入真实后端、数据库与大模型能力的完整应用。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal"><div class="feature-icon">AI</div><h3>地道表达生成</h3><p>支持日常礼貌、随意口语、正式商务、地道俚语四种语气，以及三档难度，返回推荐句、音标、讲解与备选。</p></article>
+          <article class="feature reveal"><div class="feature-icon">01</div><h3>每日实用短句</h3><p>按衣食住行等主题预置语料，打开即可学习，不依赖大模型调用，保证核心内容稳定可用。</p></article>
+          <article class="feature reveal"><div class="feature-icon">08</div><h3>八大场景分类</h3><p>覆盖餐饮、交通、购物、住宿、预约、寒暄、职场、就医，句子可播放、可收藏。</p></article>
+          <article class="feature reveal"><div class="feature-icon">DB</div><h3>收藏持久化</h3><p>收藏数据写入 SQLite，刷新页面不丢失；提供列表、播放和删除等完整操作流程。</p></article>
+          <article class="feature reveal"><div class="feature-icon">TTS</div><h3>双速语音朗读</h3><p>基于浏览器 Web Speech API，提供正常与慢速两档英文朗读，并预留服务端 TTS 接口扩展位。</p></article>
+          <article class="feature reveal"><div class="feature-icon">RWD</div><h3>PC 与手机自适应</h3><p>768px 响应式断点，移动端导航横向滑动、场景双列布局，交互按钮保持可点击尺寸。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="architecture">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">TECHNICAL ARCHITECTURE</span>
+          <h2>轻量但完整的前后端架构</h2>
+          <p class="section-desc">适合个人项目、学习工具和中小规模 Web 应用，后续可平滑替换数据库、模型与部署方式。</p>
+        </div>
+        <div class="arch-flow reveal">
+          <div class="arch-node"><h3>前端交互层</h3><p>组件化页面、路由管理、API 封装与响应式样式。</p><div class="chips"><span>Vue 3</span><span>Vue Router</span><span>Element Plus</span><span>Axios</span></div></div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node"><h3>后端服务层</h3><p>REST API、参数校验、收藏管理、LLM 服务封装。</p><div class="chips"><span>FastAPI</span><span>Pydantic</span><span>Uvicorn</span><span>HTTPX</span></div></div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node"><h3>数据与 AI 层</h3><p>本地持久化语料和收藏，接入 OpenAI 兼容模型接口。</p><div class="chips"><span>SQLite</span><span>DeepSeek</span><span>豆包可替换</span><span>Mock 降级</span></div></div>
+        </div>
+        <p class="arch-note reveal">部署支持同域反向代理：前端静态资源由 Nginx/Caddy 托管，<strong>/api</strong> 转发至 FastAPI；也可通过 ngrok 等隧道快速演示。</p>
+      </div>
+    </section>
+
+    <section id="engineering">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">ENGINEERING DETAILS</span>
+          <h2> Demo 之外，也考虑真实使用场景</h2>
+          <p class="section-desc">把模型异常、无密钥环境、数据初始化和移动端体验都纳入实现，而不是只完成 happy path。</p>
+        </div>
+        <div class="engineering-grid">
+          <article class="engineering-item reveal"><span class="check">✓</span><div><h3>模型服务可替换</h3><p>通过环境变量切换 DeepSeek、豆包或其他 OpenAI 兼容服务，业务代码无需改动。</p></div></article>
+          <article class="engineering-item reveal"><span class="check">✓</span><div><h3>结构化输出校验</h3><p>提取并校验模型 JSON，字段异常时自动重试，避免不规范内容直接破坏页面。</p></div></article>
+          <article class="engineering-item reveal"><span class="check">✓</span><div><h3>明确的错误反馈</h3><p>区分密钥无效、余额不足、请求频繁、模型配置错误和服务不可用，便于快速定位。</p></div></article>
+          <article class="engineering-item reveal"><span class="check">✓</span><div><h3>无密钥也能演示</h3><p>内置预置结果作为 Mock 降级，未配置 LLM 时仍可展示完整产品流程。</p></div></article>
+          <article class="engineering-item reveal"><span class="check">✓</span><div><h3>幂等数据初始化</h3><p>每日与场景语料自动入库，重复启动不会重复插入，数据库文件可持久保存。</p></div></article>
+          <article class="engineering-item reveal"><span class="check">✓</span><div><h3>隐私与密钥隔离</h3><p>API Key 仅保存在后端环境文件，不下发到浏览器，并通过忽略规则避免误提交。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta reveal">
+          <span class="section-kicker" style="color:#bfdbfe">CUSTOM DEVELOPMENT</span>
+          <h2>同一套技术能力，也能落地到你的产品想法</h2>
+          <p>可在此项目基础上继续定制账号体系、学习进度、发音评测、后台管理，或迁移为其他 AI 工具、知识库问答与业务管理系统。</p>
+          <div class="service-list"><span>AI 应用开发</span><span>Web 全栈开发</span><span>管理后台</span><span>自动化工具</span><span>部署与运维</span></div>
+          <div class="contact-panel" aria-label="合作联系方式">
+            <div class="contact-person"><span>项目开发 / 合作联系</span><strong>唐先生</strong></div>
+            <button class="contact-item" type="button" id="copy-wechat" aria-label="复制唐先生微信号"><span>微信</span><strong>15627711840</strong><small>点击复制微信号</small></button>
+            <a class="contact-item" href="mailto:280618597@qq.com" aria-label="发送邮件给唐先生"><span>邮箱</span><strong>280618597@qq.com</strong><small>点击发送邮件</small></a>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-white" href="/">体验完整项目</a>
+            <button class="btn btn-outline" type="button" id="copy-demo">复制 Demo 地址</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>唐先生 · AI 全栈开发 · 英文口语快速精通作品案例</span>
+      <span>Vue 3 · FastAPI · SQLite · Web Speech API · DeepSeek</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    async function copyText(text, successMessage) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMessage);
+      } catch (error) {
+        const input = document.createElement('textarea');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+        showToast(successMessage);
+      }
+    }
+
+    document.getElementById('copy-link').addEventListener('click', () => {
+      copyText(location.href, '作品页地址已复制');
+    });
+    document.getElementById('copy-demo').addEventListener('click', () => {
+      copyText(new URL('/', location.href).href, 'Demo 地址已复制');
+    });
+    document.getElementById('copy-wechat').addEventListener('click', () => {
+      copyText('15627711840', '唐先生微信号已复制');
+    });
+
+    const demoText = document.getElementById('demo-sentence').textContent;
+    document.querySelectorAll('.speak-demo').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) {
+          showToast('当前浏览器不支持语音朗读');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(demoText);
+        utterance.lang = 'en-US';
+        utterance.rate = Number(button.dataset.rate);
+        document.querySelectorAll('.speak-demo').forEach((item) => item.classList.remove('playing'));
+        button.classList.add('playing');
+        utterance.onend = () => button.classList.remove('playing');
+        utterance.onerror = () => button.classList.remove('playing');
+        window.speechSynthesis.speak(utterance);
+      });
+    });
+
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>

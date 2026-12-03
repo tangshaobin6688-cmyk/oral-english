@@ -1,0 +1,12 @@
+.git
+.gitignore
+.vscode
+**/.env
+backend/.venv
+backend/**/__pycache__
+backend/oral_english.db
+backend/oral_english.db-*
+backend/*.db
+frontend/node_modules
+frontend/dist
+*.md
