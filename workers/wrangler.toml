@@ -1,0 +1,26 @@
+name = "oral-english-api"
+main = "src/index.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+
+[vars]
+LLM_PROVIDER = "deepseek"
+LLM_BASE_URL = "https://api.deepseek.com/v1"
+LLM_MODEL = "deepseek-chat"
+ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,https://oral-english.pages.dev"
+PAGES_PROJECT_DOMAIN = "oral-english.pages.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oral-english"
+# 已绑定 Cloudflare 免费 D1 数据库。
+database_id = "9304c1c8-061e-4cf2-adff-736d43542d3b"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "TRANSLATE_RATE_LIMITER"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 10
+period = 60

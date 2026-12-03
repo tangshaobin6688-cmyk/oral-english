@@ -1,0 +1,16 @@
+{
+  "name": "oral-english-workers",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "seed:generate": "node scripts/generate_seed.mjs",
+    "d1:setup:local": "wrangler d1 migrations apply oral-english --local && wrangler d1 execute oral-english --local --file=seeds/001_sentences.sql",
+    "d1:setup:remote": "wrangler d1 migrations apply oral-english --remote && wrangler d1 execute oral-english --remote --file=seeds/001_sentences.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.36.0"
+  }
+}
