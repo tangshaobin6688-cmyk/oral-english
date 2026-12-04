@@ -1,7 +1,9 @@
 import axios from 'axios'
 
+// 始终走同域 /api：本地由 Vite 代理转发，线上由 Pages Functions 转发，
+// 避免直连 workers.dev 在部分网络被 DNS 污染。
 const client = axios.create({
-  baseURL: (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, ''),
+  baseURL: '/api',
   timeout: 35000
 })
 

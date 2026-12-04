@@ -185,7 +185,10 @@ async function translate(request, env) {
   if (!Object.hasOwn(TONE_LABELS, tone)) fail(422, '未知的语气')
   if (!Object.hasOwn(LEVEL_LABELS, level)) fail(422, '未知的难度')
 
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown'
+  const ip =
+    request.headers.get('X-Proxy-Client-IP') ||
+    request.headers.get('CF-Connecting-IP') ||
+    'unknown'
   const { success } = await env.TRANSLATE_RATE_LIMITER.limit({ key: ip })
   if (!success) fail(429, '请求过于频繁，请稍后再试')
 
